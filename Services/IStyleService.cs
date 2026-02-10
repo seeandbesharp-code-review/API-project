@@ -4,6 +4,6 @@ namespace Services
 {
     public interface IStyleService
     {
-        Task<IEnumerable<DtoStyleIdName>> GetCategories();
+        Task<IEnumerable<DtoStyleIdName>> GetStyles();
     }
 }

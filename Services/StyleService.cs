@@ -21,7 +21,7 @@ namespace Services
             _r = i;
             _mapper = mapperr;
         }
-        public async Task<IEnumerable<DtoStyleIdName>> GetCategories()
+        public async Task<IEnumerable<DtoStyleIdName>> GetStyles()
         {
 
             var u = await _r.GetStyles();
