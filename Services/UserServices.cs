@@ -51,12 +51,15 @@ namespace Services
             var u = _r.Login(a);
 
             var DtoUser = _mapper.Map<User, DtoUser_Id_Name>(await u);
+            if (DtoUser != null)
+                return null;
+            return DtoUser;
         }
         public async Task<DtoUser_Id_Name> update(int id, DtoUser_Name_Password_Gmail user)
         {
           
-            DtoPassword_Password_Strength d = _passwordService.getStrengthByPassword(user.Password);
-            if (d.Strength >= 2)
+            int d = _passwordService.getStrengthByPassword(user.PasswordHash);
+            if (d >= 2)
             {
                 var a = _mapper.Map<DtoUser_Name_Password_Gmail, User>(user);
                 var res = await _r.update(id,a);
