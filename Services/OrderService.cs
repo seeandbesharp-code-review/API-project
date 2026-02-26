@@ -2,37 +2,32 @@
 using Dto;
 using Repository;
 using Repository.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services
 {
     public class OrderService : IOrderService
     {
-        IOrderRepository _r;
-        IMapper _mapper;
+        private readonly IOrderRepository _orderRepository;
+        private readonly IMapper _mapper;
 
-        public OrderService(IOrderRepository i, IMapper mapperr)
+        public OrderService(IOrderRepository orderRepository, IMapper mapper)
         {
-            _mapper = mapperr;
-            _r = i;
+            _mapper = mapper;
+            _orderRepository = orderRepository;
         }
+
         public async Task<DtoOrder_Id_UserId_Date_Sum_OrderItems?> GetOrderById(int id)
         {
-            Order o = await _r.GetOrderById(id);
-            return _mapper.Map<Order, DtoOrder_Id_UserId_Date_Sum_OrderItems>(o);
-
+            Order order = await _orderRepository.GetOrderById(id);
+            return _mapper.Map<Order, DtoOrder_Id_UserId_Date_Sum_OrderItems>(order);
         }
 
         public async Task<DtoOrder_Id_UserId_Date_Sum_OrderItems> AddNewOrder(DtoOrder_Id_UserId_Date_Sum_OrderItems order)
         {
-            var ooo = _mapper.Map<DtoOrder_Id_UserId_Date_Sum_OrderItems, Order>(order);
-            Order o = await _r.AddNewOrder(ooo);
-            var oo = _mapper.Map<Order, DtoOrder_Id_UserId_Date_Sum_OrderItems>(o);
-            return oo;
+            var mappedOrder = _mapper.Map<DtoOrder_Id_UserId_Date_Sum_OrderItems, Order>(order);
+            Order result = await _orderRepository.AddNewOrder(mappedOrder);
+            var dtoOrder = _mapper.Map<Order, DtoOrder_Id_UserId_Date_Sum_OrderItems>(result);
+            return dtoOrder;
         }
     }
 }

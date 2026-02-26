@@ -1,27 +1,20 @@
 ﻿using AutoMapper;
-using Dto;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services
 {
     public class PasswordService : IPasswordService
     {
-        IMapper mapper;
-        public PasswordService(IMapper mapperr)
+        private readonly IMapper _mapper;
+
+        public PasswordService(IMapper mapper)
         {
-            mapper = mapperr;
+            _mapper = mapper;
         }
 
-        public int getStrengthByPassword(string p)
+        public int getStrengthByPassword(string password)
         {
-
-            var result = Zxcvbn.Core.EvaluatePassword(p);
-           int strength= result.Score;
+            var result = Zxcvbn.Core.EvaluatePassword(password);
+            int strength = result.Score;
             return strength;
         }
     }

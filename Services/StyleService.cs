@@ -2,32 +2,25 @@
 using Dto;
 using Repository;
 using Repository.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services
 {
     public class StyleService : IStyleService
     {
+        private readonly IStyleRepository _styleRepository;
+        private readonly IMapper _mapper;
 
-        IStyleRepository _r;
-        IMapper _mapper;
-        IPasswordService _passwordService;
-        public StyleService(IStyleRepository i, IMapper mapperr)
+        public StyleService(IStyleRepository styleRepository, IMapper mapper)
         {
-            _r = i;
-            _mapper = mapperr;
+            _styleRepository = styleRepository;
+            _mapper = mapper;
         }
+
         public async Task<IEnumerable<DtoStyleIdName>> GetStyles()
         {
-
-            var u = await _r.GetStyles();
-            var r = _mapper.Map<List<Style>, List<DtoStyleIdName>>(u);
-            return r;
+            var styles = await _styleRepository.GetStyles();
+            var result = _mapper.Map<List<Style>, List<DtoStyleIdName>>(styles);
+            return result;
         }
     }
-}
 }
